@@ -1,0 +1,13 @@
+services:
+  yad2-scraper:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      # Optional: leave this unset to go out from your own connection, which works from
+      # Israel, the US and Germany. Yad2's Radware bot manager answers HTTP 403 in some
+      # countries (India was refused): from there, set a datacenter proxy in Israel or
+      # the US.
+      # - YAD2_PROXY=http://user:pass@host:port
